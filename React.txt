@@ -1,0 +1,153 @@
+React- Advanced front-end technology
+-Basic concepts
+----------------
+   -React app is a collection of different libraries
+   -component->part of User Interface
+   -react app is a collection of components
+   - components are arranged in a tree like structure
+   -there will be a root component in react app which is commonly known as app
+   -used to create single web page application
+   -declerative approach
+   -Virtual DOM: Light weight memmory representation of real DOM(recociliation)
+   -jsx(javascript xml): language used to write code in react
+    
+    Rules of using jsx
+         -every jsx element must be inside single parent tag
+         -every tag must has a closing tag , eg: (<h1></>,<br/>)
+         -parent tag can be any container tag/react fragment(<>.....</>)
+         -attribute class is 'className' in jsx
+         -jsx using camel className
+         -instead of 'for' use 'htmlFor' in jsx
+         -to provide js expression in jsx - use {} and write js code inside it
+
+      What is the Virtual DOM?
+      ________________________
+
+>> The Virtual DOM is a lightweight in-memory representation of the actual DOM elements in a React application. Instead of manipulating the browser’s DOM   directly (which can be slow), React uses the Virtual DOM to determine the most efficient way to update the browser.
+
+      HOW IT WORKS:
+      _____________
+
+>> Render to Virtual DOM: When a component’s state or props change, React renders a new Virtual DOM tree.
+
+      Diffing:
+     ___________
+>> React compares (diffs) the new Virtual DOM with the previous one to identify changes.
+
+     Reconciliation:
+    __________________
+>> It calculates the minimum number of changes needed and updates the real DOM efficiently.
+ 
+
+
+ 
+
+         React application creation
+   _________________________________________
+         
+         -Vite-building tool for creating web projects
+            install vite: npm i -g create-vite (globally installing)
+
+         -command to create react project using Vite
+             npm create vite@latest
+         -command to install node modules
+             npm i
+         -command to run react project
+            npm run dev 
+         
+   React app file and folder structure
+  __________________________________________
+
+>> vite.config.js     : Configure file
+>> package.json       : Configuration file for project
+>> package-lock.json  : Used to hold version  history of installed libraries
+
+>> There  is only a Single html page in React, as its called as single web page application
+
+>> node modules   : Used to hold copies of dependent libraries of react project(command---> npm-i)
+>> public folder : react project can access data stored in public folder as globally
+>> src folder    : define react app here
+  {
+    >> assets folder : Used to hold media files in used in react app
+    >> main.jsx      : "create a react DOM" with "parent node as div with its id="root"" and
+                        ------------------        --------------------------------------
+                       "render the parent componenet(App) inside the node"
+  }                       --------------------------------------------------
+>> babel library  : Transpile(convert one format to another format) "jsx code" to "simple react function" "which is understood by browser"   
+                    ---------                                        ----------    ----------------------  -------------------------------
+                    
+>> high performance
+>> Data binding: one way data binding npm(data transferred from parent component to child components)
+>> styling in react component -using class
+   {
+     >> using inline class
+        style={{property:value,...}} (DOUBLE CURLY BRACE)
+     >> using external class
+     >> using css module file   
+   }
+>> React events   
+    -binding a function without argument    
+       -event={function_name}
+    -binding a function with argument
+       -event={(arg)=>function_name{arg or any message}} 
+    -binding a function with argument as event
+        -event={(e)=>function_name(e)} ==>e : event change from onChange()   
+
+>> conditional rendering : Based on condition we can control the visibility of jsx element in the browser
+    -if statement : use truthy (&&) operator
+
+>> components : part of ui , independent and reusable code
+   >> functional component: use function 
+   >> class component : use class method 
+>> in early years class component is used( SINCE IN CLASS COMPONENT METHOD A VARIABLE CAN CHANGE ITS VALUE "using state(property)) was not in functional approach
+>> recently it overcame in functional approach, thus functional approach is frequently using and also ease in functional approach    
+
+>> React hooks : is a functions used to provide component features in functional component
+  -------------- 
+  >> hooks are function with function name starts with 'use' keyword.
+  >> to use a hook in functional component , we must call the hook.
+
+  >> RULES FOR CALLING HOOKS IN FUNCTIONAL COMPONENT
+  ---------------------------------------------------
+     >>import hook from react , in component
+     >>hooks can called at the top level of component
+     >>hook cannot be conditional
+
+  >> Types of hooks
+     1. Predefined hooks
+        -useState(initial value)->>to help functional component to create state
+        -useEffect(function,dependency) : used to provide side effect to the componenet
+           -function : used to define side effect applied to the component
+           -dependency : Based on dependency , use effect will get called
+              -no dependency: use effect hook will always call
+              -[] : use effect hook call only at the time of component creation
+              -[data]: use effect hook call at the time of componenet creation as well as data changes
+
+     2. customised hooks  :  
+
+
+
+
+
+
+
+
+     Functionanl component
+   ------------------------
+   -js pure function to accept props and return jsx elements
+   -it execute from top to bottom
+   -stateless componenet
+   -hooks are used
+   -life cycle method are not available 
+   -no need of render function
+   -no need of constructor
+
+     Class componenet
+   -----------------
+   -class extended from react componenet. its render function return jsx elements
+   -component alive dependency on different life cycle
+   -statefull componenet
+   -hooks are not used
+   -can use life cycle method in component
+   -it requires render function to return jsx elements
+   -constructor need to initialize state

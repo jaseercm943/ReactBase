@@ -1,0 +1,17 @@
+.group{
+    text-decoration: underline;
+    font-style: italic;
+    color: rgb(6, 247, 78);
+}
+.comp{
+    margin-right: 800px;
+}
+.emp{
+    margin-left: 700px;
+}
+th{
+    border-width: 3px;
+    border-style: solid;
+    border-color: rgb(238, 233, 233);
+    padding: 10px;
+}
